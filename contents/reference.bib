@@ -1,0 +1,71 @@
+% !Mode:: "TeX:UTF-8"
+% ====================================================================
+% 参考文献数据库（BibTeX 格式，biber 负责排版）
+% 添加文献的方法：照下面的格式复制一条，改好字段后保存，
+% 然后在正文中用 \cite{键名} 引用即可。
+% 常用条目类型：
+%   @article        期刊论文    @book      图书
+%   @mastersthesis  硕士论文    @phdthesis 博士论文
+%   @inproceedings  会议论文    @online    网页/网络资源
+%   @report         报告        @patent    专利
+% 注意：GB/T 7714-2025 要求电子资源（@online 等）必须带 url 和 urldate（引用日期）。
+% ====================================================================
+
+% ---- 期刊论文示例（IEEE 综述，作者间用 and 分隔，西文名可缩写）----
+@article{ref_6g,
+  author={Wang, Cheng-Xiang and You, Xiaohu and Gao, Xiqi and Zhu, Xiuming and Li, Zixin and Zhang, Chuan and Wang, Haiming and Huang, Yongming and Chen, Yunfei and Haas, Harald and Thompson, John S. and Larsson, Erik G. and Renzo, Marco Di and Tong, Wen and Zhu, Peiying and Shen, Xuemin and Poor, H. Vincent and Hanzo, Lajos},
+  journal={IEEE Communications Surveys \& Tutorials},
+  title={On the Road to 6G: Visions, Requirements, Key Technologies, and Testbeds},
+  year={2023},
+  volume={25},
+  number={2},
+  pages={905-974},
+  doi={10.1109/COMST.2023.3249835}
+}
+
+% ---- 图书示例 ----
+@book{ref_book,
+  author={刘海洋},
+  title={LaTeX 入门},
+  publisher={电子工业出版社},
+  address={北京},
+  year={2013},
+  pages={1--560}
+}
+
+% ---- 学位论文示例 ----
+@mastersthesis{ref_thesis,
+  author={张某某},
+  title={基于深度学习的图像分类方法研究},
+  school={山东大学},
+  address={济南},
+  year={2022},
+  pages={1--80}
+}
+
+% ---- 会议论文示例 ----
+@inproceedings{ref_conf,
+  author={李某某 and 王某某},
+  title={一种面向校园场景的多模态数据融合方法},
+  booktitle={第 30 届全国信息检索学术会议论文集},
+  address={济南},
+  year={2021},
+  pages={112--120}
+}
+
+% ---- 网络资源示例（两个参考的开源模板仓库，必须带 urldate）----
+@online{ref_sdu_postgraduate,
+  author={cnDelbert},
+  title={SDU thesis template for postgraduate},
+  year={2025},
+  url={https://github.com/cnDelbert/SDU_thesis_template_for_postgraduate},
+  urldate={2026-08-27}
+}
+
+@online{ref_sdu_undergrad,
+  author={MonsterXia},
+  title={Shandong University Undergraduate Thesis Design Template},
+  year={2025},
+  url={https://github.com/MonsterXia/Shandong-University-Undergraduate-Thesis-Design-Template},
+  urldate={2026-08-27}
+}

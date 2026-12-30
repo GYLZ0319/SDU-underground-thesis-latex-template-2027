@@ -1,0 +1,109 @@
+% !Mode:: "TeX:UTF-8"
+%!TEX program = xelatex
+% ====================================================================
+%  山东大学本科毕业论文（设计）模板  ——  使用说明书（Demo）
+% ====================================================================
+%  【如何编译】（CTEX 套件 / MiKTeX 环境，必须按这个顺序）：
+%    第 1 步：xelatex SDUthesistemplate        （编译一遍，生成 .aux）
+%    第 2 步：biber  SDUthesistemplate        （生成参考文献表）
+%    第 3 步：xelatex SDUthesistemplate        （再编，把引用/目录写进去）
+%    第 4 步：xelatex SDUthesistemplate        （再编一遍，保证目录页码稳定）
+%   ┌ 注意：
+%   │  * 本模板必须用 XeLaTeX（xelatex）编译，不要用 pdflatex / latex；
+%   │  * 参考文献用 biber（不是老的 bibtex），顺序是 xelatex→biber→xelatex→xelatex；
+%   │  * 所有文件必须保存为 UTF-8 编码。
+%   └ 也可以使用 TeXstudio / VS Code（LaTeX Workshop）/ Winedt 等编辑器，把编译命令配成上面的四步。
+% ====================================================================
+%  【在 Overleaf 上编译】无需安装字体、无需改任何代码：
+%    把整个模板目录打包成 zip 上传（New Project → Upload Project），
+%    打开编辑界面左下角的设置按钮（齿轮图标；Overleaf 新版已把 Menu 挪到左下角）
+%    → Compiler 选 XeLaTeX、TeX Live version 选 2023 或更新，
+%    Main document 选本文件（文件树右键 → Set as Main File），点 Recompile 即可
+%    （biber 由 Overleaf 的 latexmk 自动调用）。
+%    说明：Overleaf 是 Linux 环境，没有 Windows 的宋体/黑体/楷体，
+%          模板会自动改用 TeX Live 自带的开源字体 Fandol（FandolSong/FandolHei/FandolKai），
+%          版式、字号、图表标题加粗、算法伪代码效果一致，仅字形略有差别。
+%          若想用宋体，把 SimSun.ttc/SimSun.ttf、simhei.ttf、simkai.ttf 上传到 fonts/ 目录即可。
+%    验证范围：跨平台字体回退只在 Windows 实机 + Linux 虚拟机上验证过；
+%          作者没有 macOS 机器，Overleaf 免费版编译超时，
+%          故未在 macOS 实机与 Overleaf 网页版上做过实机验证，界面请以实际为准。
+% ====================================================================
+%  【AI 说明】本模板在 v2.6 基础上的修订与增强（图表标题加粗、长表格跨页、
+%    公式与算法环境、代码块样式、封面样式、国标版本切换、字体回退及使用说明书）
+%    使用了 AI（人工智能）技术辅助完成。模板版式仍以学校/学院当年规范为准，
+%    提交前请自行通读生成的 PDF 核验格式。
+% ====================================================================
+%  【文档类选项说明】\documentclass[选项1,选项2]{sduthesis}
+%    · chsstyle    ：中文风格（默认开启，无需写）
+%    · double      ：双面打印版式（默认）；single 为单面版式
+%    · print       ：打印模式（超链接变黑色）；不加则链接显示为彩色
+%    · bibstyle=XXX：参考文献国标版本，见下
+%        gb7714-2025    GB/T 7714-2025 顺序编码制（默认）
+%        gb7714-2025ay  GB/T 7714-2025 著者-出版年制
+%        gb7714-2015    GB/T 7714-2015 顺序编码制
+%        gb7714-2015ay  GB/T 7714-2015 著者-出版年制
+%   示例：\documentclass[single,print,bibstyle=gb7714-2015]{sduthesis}
+% ====================================================================
+%  【文件结构】
+%    SDUthesistemplate.tex      主文件（就是本文件）：负责“装配”整篇论文
+%    contents\titlepageinfo.tex 封面信息：学号、姓名、学院、专业、导师、标题等（每个人必改）
+%    contents\usersettings.tex  用户宏包与设置：查重开关、定理环境等
+%    contents\abstract.tex      中英文摘要 + 关键词
+%    contents\ch1.tex ~ ch3.tex 正文各章（本 Demo 中 ch1 是说明、ch2 是功能示例）
+%    contents\conclusions.tex   总结与展望
+%    contents\acknowledgement.tex 致谢
+%    contents\appendix.tex      附录（含学校撰写规范扫描件，原样保留）
+%    contents\reference.bib     参考文献数据库（用 BibTeX 格式写，biber 负责排版）
+%    figures\                   图片文件夹（SDUWords.pdf 是封面校名）
+%    fonts\                     字体文件夹（SimSun、SimHei）
+%    texmf\                     随模板附带的国标参考文献样式宏包（没有也能用，系统自动兜底）
+% ====================================================================
+
+% 文档类。默认推荐组合：单面 + 非打印（屏幕阅读模式）。需要双面/打印时自行修改。
+\documentclass[single,bibstyle=gb7714-2025]{sduthesis}
+
+% 封面信息（学号、姓名、学院……）—— 在 contents/titlepageinfo.tex 里改
+\input{contents/titlepageinfo.tex}
+% 用户宏包与个性化设置 —— 在 contents/usersettings.tex 里改
+\input{contents/usersettings.tex}
+
+\begin{document}
+
+% 封面（自动调用 contents/titlepageinfo.tex 里的信息生成）
+\maketitlepage
+
+% 原创性声明页。需要时把下面这行的注释去掉即可
+% \maketitlepagestatement
+\cleardoublepage
+
+% 中英文摘要（contents/abstract.tex）
+\input{contents/abstract.tex}
+
+% 中文目录（自动生成，多编译几遍页码才稳定）
+\maketableofcontents
+
+% 正文使用阿拉伯数字页码
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% —— 以下按顺序输入正文各章 ——
+\input{contents/ch1.tex}          % 第 1 章：模板使用说明（写论文时可整体替换成绪论）
+\input{contents/ch2.tex}          % 第 2 章：功能示例（图/表/长表格/公式/引用，写论文时替换）
+\input{contents/ch3.tex}          % 第 3 章：更多技巧
+% \input{contents/help.tex}       % 预留的额外章节文件（不需要可忽略）
+\input{contents/conclusions.tex}  % 总结与展望
+
+% 参考文献（biber 依据 contents/reference.bib 自动排版，格式由 bibstyle 决定）
+\printbibliography[heading=myheading]
+
+% 致谢
+\input{contents/acknowledgement.tex}
+
+% —— 附录（contents/appendix.tex，含学校撰写规范）——
+\startappendices
+\input{contents/appendix.tex}
+% 需要“外文原文及译文”附录时，把下一行的注释去掉
+%\input{contents/translation.tex}
+
+\end{document}
+% 样式类（sduthesis.cls）会自动加载，无需手动处理

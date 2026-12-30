@@ -1,0 +1,71 @@
+% !Mode:: "TeX:UTF-8"
+% ====================================================================
+% 第 3 章：更多技巧
+% 演示一些进阶但常用的功能：定理环境、代码插入、脚注、子图等。
+% ====================================================================
+\chapter{更多技巧}
+
+\section{定理与定义环境}
+
+% 模板在 contents/usersettings.tex 中预留了定理环境（默认被注释掉）。
+% 需要时打开 usersettings.tex 中 \newtheorem 相关行，即可使用如下环境：
+% \begin{definition} ... \end{definition}
+% \begin{theorem} ... \end{theorem}
+% 示例（本 Demo 直接使用 amsthm 自带的环境，无需额外配置）：
+\begin{theorem}[示例定理]
+  勾股定理：直角三角形斜边平方等于两直角边平方之和。
+\end{theorem}
+
+\begin{proof}
+  本示例仅演示环境用法，证明略。
+\end{proof}
+
+\section{代码的插入}
+
+% 使用 listings 宏包（usersettings.tex 中已配置好样式）。
+\begin{lstlisting}[language=Python]
+def hello():
+    print("Hello, 山东大学!")
+\end{lstlisting}
+
+\section{算法环境}
+
+% —— 算法环境 ——
+% 模板提供 algorenv 环境（底层是 myalgorithm 浮动体），适合排版算法伪代码。
+% 用法：
+%   \begin{algorenv}{算法标题}
+%     \label{alg:xxx}          % 供正文 \ref 引用
+%     输入：xxx\\
+%     输出：xxx\\
+%     \begin{lstlisting}[language=...]
+%       伪代码（自动等宽字体 + 左侧行号 + 缩进）
+%     \end{lstlisting}
+%   \end{algorenv}
+% 效果：标题“算法 3.1 算法标题”显示在算法上方、靠左对齐、宋体五号加粗，
+%       标题与主体之间有分割线；主体为五号字（输入/输出 + 伪代码）。
+\begin{algorenv}{求最大公约数的欧几里得算法}
+  \label{alg:demo}
+  输入：两个正整数 $a$、$b$\\
+  输出：$a$ 与 $b$ 的最大公约数\\
+  \begin{lstlisting}[language=Python]
+while b != 0:
+    r = a % b
+    a = b
+    b = r
+return a
+  \end{lstlisting}
+\end{algorenv}
+
+正文中可以用 \texttt{\textbackslash ref} 引用算法编号，如算法~\ref{alg:demo}。
+若需更灵活的控制（浮动位置、手动分割线等），可直接使用底层环境\texttt{myalgorithm}，写法见 \texttt{sduthesis.cls} 中“算法环境”的注释。
+
+\section{脚注}
+
+这里是一个带脚注的句子\footnote{脚注示例：可在正文中随时插入补充说明。}。
+
+\section{子图与图文混排}
+
+% 需要子图时在 usersettings.tex 中已加载 subfig 宏包；
+% 图文混排可用 wrapfig 宏包（也已加载）。
+% 更详细的用法请查阅相关宏包文档或参考 \cite{ref_book}。
+本模板已加载 \texttt{subfig}（子图）、\texttt{wrapfig}（图文混排）、\texttt{booktabs}（三线表）、\texttt{longtable}（跨页长表格）、\texttt{listings}（代码高亮）等常用宏包，写论文时可直接使用。

@@ -1,0 +1,89 @@
+\newtoks\StuNum		     % 学号
+\newtoks\CThesisType     % 论文类型 中
+\newtoks\Ctitle		     % 中文标题
+\newtoks\Cauthor	     % 作者中文名
+\newtoks\Cmajor		     % 专业
+\newtoks\Csuperver	     % 导师
+\newtoks\Cdate		     % 中文日期
+\newtoks\Dpart		     % 学院
+\newtoks\Grade		     % 年级
+\newtoks\ThesisHeader	 % 正文页眉
+\newtoks\EThesisHeader   % 英文页眉
+
+\RequirePackage{makecell}
+\newcommand{\LeftLength}{2.3cm}
+\newcommand{\RightLength}{5.5cm}
+% 楷体（封面个人信息区专用，符合部分院系下发的《论文封面模板》）
+% 三级回退（同 sduthesis.cls）：fonts/ 本地 → 系统楷体 → FandolKai
+\ifx\SDUkaifile\SDUnone
+  \ifSDUWinKai
+    \newCJKfontfamily{\kt}[AutoFakeBold={2.17}]{simkai.ttf}
+  \else
+    \newCJKfontfamily{\kt}[AutoFakeBold={2.17}]{FandolKai-Regular.otf}
+  \fi
+\else
+  \newCJKfontfamily{\kt}[Path=fonts/, AutoFakeBold={2.17}]{\SDUkaifile}
+\fi
+% 宋体（封面日期行用）——三级回退：fonts/ 本地 → 系统宋体 → FandolSong
+\ifx\SDUsongfile\SDUnone
+  \ifSDUWinSong
+    \newCJKfontfamily{\st}[FontIndex=0, AutoFakeBold={2.17}]{SimSun.ttc}
+  \else
+    \newCJKfontfamily{\st}[AutoFakeBold={2.17}]{FandolSong-Regular.otf}
+  \fi
+\else
+  \newCJKfontfamily{\st}[Path=fonts/, AutoFakeBold={2.17}]{\SDUsongfile}
+\fi
+\newcommand{\Mcs}[1]{\makebox[\LeftLength][s]{{\zihao{3}\kt\bfseries #1}}}
+\newcommand{\Mcc}[1]{\makebox[\RightLength][c]{{\zihao{3}\kt\bfseries #1}}}
+
+\newcommand{\maketitlepage}{%
+	\thispagestyle{empty}
+
+	\begin{center}
+		~
+		\vskip 12mm\relax
+
+		{
+			% 校徽：彩色 / 黑白 由 contents/titlepageinfo.tex 中的开关控制：
+			%   \SDUcovercolortrue   彩色校徽（默认，屏幕阅读）
+			%   \SDUcovercolorfalse  黑白校徽（打印/盲审）
+			\ifSDUcovercolor
+				{\includegraphics[width = .5\textwidth]{SDUWords.pdf}}\\[10mm]
+			\else
+				{\includegraphics[width = .5\textwidth]{SDUWords_black.pdf}}\\[10mm]
+			\fi
+			% “毕业论文（设计）”：66% 横向缩放 + 每个字中间空一格 + 加粗，字号不变（56 磅）
+			% 与部分院系《论文封面模板》一致（毕 业 论 文（设 计））。
+			% 注：字间空格按模板样式固定在此；若论文类型不同，请同步修改下面文字。
+			{\fontsize{56}{74}\selectfont\fzbHei\bfseries\scalebox{0.66}[1]{毕~业~论~文（设~计）}}\\
+		}
+  
+		{
+			\begin{flushleft}
+				% “论文（设计）题目”：三号宋体加粗。
+				% 注意：\songb 的 AutoFakeBold 必须配合 \bfseries 才触发假粗，
+				% 二者缺一不可（只写 \songb 中文不会加粗）。
+				{\zihao{3}\songb\bfseries 论文（设计）题目：~~}
+                {\zihao{3}\songb\bfseries\the\Ctitle}\\
+			\end{flushleft}
+		}
+
+		\vfill
+		{
+			\begin{tabular}{p{\LeftLength}p{\RightLength}}
+				\Mcs{姓名}& \Mcc{\the\Cauthor}\\[-.8mm]\cline{2-2}\\[-4mm]
+				\Mcs{学号}& \Mcc{\the\StuNum}\\[-.8mm]\cline{2-2}\\[-4mm]
+				\Mcs{学院}& \Mcc{\the\Dpart}\\[-.8mm]\cline{2-2}\\[-4mm]
+				\Mcs{专业}& \Mcc{\the\Cmajor}\\[-.8mm]\cline{2-2}\\[-4mm]
+				\Mcs{年级}& \Mcc{\the\Grade}\\[-.8mm]\cline{2-2}\\[-4mm]
+				\Mcs{指导教师}& \Mcc{\the\Csuperver}\\[-.8mm]\cline{2-2}\\[-4mm]
+			\end{tabular}
+		}
+		\par \vskip 20mm \relax
+		{
+			\zihao{3}\CJKfamily{st}\bfseries \the\Cdate
+		}
+	\end{center}
+	\clearpage
+}

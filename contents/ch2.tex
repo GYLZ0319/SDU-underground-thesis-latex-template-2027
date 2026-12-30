@@ -1,0 +1,163 @@
+% !Mode:: "TeX:UTF-8"
+% ====================================================================
+% 第 2 章：功能示例
+% 本章演示本模板常用的排版功能：图片、表格（短表格 + 跨页长表格）、
+% 公式、参考文献引用。写自己论文时，把这章内容替换成你的正文即可。
+% ====================================================================
+\chapter{功能示例}
+
+\section{图片的插入}
+
+% —— 图片示例 ——
+% 图片文件放在 figures/ 目录；支持 pdf、png、jpg 等格式。
+% 图题（caption）自动显示为“图 2-1”格式（宋体五号加粗居中），
+% 正文中用 \ref{fig:demo} 引用编号，如：如图~\ref{fig:demo} 所示。
+% 注意：首次编译引用编号可能是“??”或旧值，多编译几遍（四步流程）即正确。
+\begin{figure}[htbp]
+  \centering
+  % 这里的 SDUWords.pdf 是模板自带的校名图，可换成你自己的图片文件
+  \includegraphics[width=0.6\textwidth]{SDUWords.pdf}
+  \figcaption{图片示例：模板自带的山东大学校名图}
+  \label{fig:demo}
+\end{figure}
+
+\section{表格}
+
+\subsection{短表格（一页放得下的表格）}
+
+% —— 短表格示例 ——
+% 用 table 环境 + tabular 环境；表格线用 booktabs 宏包的三线表
+% （\toprule 上框线、\midrule 栏目线、\bottomrule 下框线）。
+% 表题自动显示为“表 2-1”格式，放在表格上方，宋体五号加粗居中。
+\begin{table}[ht]
+  \tabcaption{短表格示例：某课程成绩统计}
+  \label{tab:short}
+  \centering
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{姓名} & \textbf{平时成绩} & \textbf{期末成绩} & \textbf{总评} \\
+    \midrule
+    张三 & 90 & 85 & 87 \\
+    李四 & 80 & 92 & 88 \\
+    王五 & 75 & 88 & 83 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{长表格（一页放不下，自动跨页）}
+
+% —— 长表格示例 ——
+% 长表格用 longtable 环境，会自动跨页；跨页后表题省略，
+% 续页顶部自动重复表头，并在右上方标注“续表 ××”。
+% 结构说明（新手注意顺序）：
+%   ① \caption{...}\\  表题（只在第一页显示）
+%   ② \toprule ... \endfirsthead   第一页的表头
+%   ③ \multicolumn{5}{r}{续表...}\\  续页顶部的“续表”标注（可改列数 5）
+%   ④ \toprule ... \endhead        续页重复的表头
+%   ⑤ \bottomrule \endfoot         每一页（除最后一页）底部：跨页时上一页底部也有表格线
+%   ⑥ \bottomrule \endlastfoot     最后一页底部的表格底线
+%   ⑦ 数据行 ... \end{longtable}
+%   注意：⑤ 的 \endfoot 不能省！否则中间页底部会缺表格线。
+\begin{longtable}{ccccc}
+  \caption{长表格示例：跨页时自动续表}\\
+  \toprule
+  \textbf{列A} & \textbf{列B} & \textbf{列C} & \textbf{列D} & \textbf{列E} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{5}{r}{\songb 续表\ \thetable}\\
+  \toprule
+  \textbf{列A} & \textbf{列B} & \textbf{列C} & \textbf{列D} & \textbf{列E} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  1 & 数据1 & 数据1 & 数据1 & 数据1 \\
+  2 & 数据2 & 数据2 & 数据2 & 数据2 \\
+  3 & 数据3 & 数据3 & 数据3 & 数据3 \\
+  4 & 数据4 & 数据4 & 数据4 & 数据4 \\
+  5 & 数据5 & 数据5 & 数据5 & 数据5 \\
+  6 & 数据6 & 数据6 & 数据6 & 数据6 \\
+  7 & 数据7 & 数据7 & 数据7 & 数据7 \\
+  8 & 数据8 & 数据8 & 数据8 & 数据8 \\
+  9 & 数据9 & 数据9 & 数据9 & 数据9 \\
+  10 & 数据10 & 数据10 & 数据10 & 数据10 \\
+  11 & 数据11 & 数据11 & 数据11 & 数据11 \\
+  12 & 数据12 & 数据12 & 数据12 & 数据12 \\
+  13 & 数据13 & 数据13 & 数据13 & 数据13 \\
+  14 & 数据14 & 数据14 & 数据14 & 数据14 \\
+  15 & 数据15 & 数据15 & 数据15 & 数据15 \\
+  16 & 数据16 & 数据16 & 数据16 & 数据16 \\
+  17 & 数据17 & 数据17 & 数据17 & 数据17 \\
+  18 & 数据18 & 数据18 & 数据18 & 数据18 \\
+  19 & 数据19 & 数据19 & 数据19 & 数据19 \\
+  20 & 数据20 & 数据20 & 数据20 & 数据20 \\
+  21 & 数据21 & 数据21 & 数据21 & 数据21 \\
+  22 & 数据22 & 数据22 & 数据22 & 数据22 \\
+  23 & 数据23 & 数据23 & 数据23 & 数据23 \\
+  24 & 数据24 & 数据24 & 数据24 & 数据24 \\
+  25 & 数据25 & 数据25 & 数据25 & 数据25 \\
+  26 & 数据26 & 数据26 & 数据26 & 数据26 \\
+  27 & 数据27 & 数据27 & 数据27 & 数据27 \\
+  28 & 数据28 & 数据28 & 数据28 & 数据28 \\
+  29 & 数据29 & 数据29 & 数据29 & 数据29 \\
+  30 & 数据30 & 数据30 & 数据30 & 数据30 \\
+\end{longtable}
+
+\section{公式}
+
+\subsection{单行公式：居中、编号靠右}
+
+% —— 单行公式 ——
+% 用 equation 环境。公式自动居中，编号“（2-1）”自动放在行末靠右。
+% 正文引用用 \ref{eq:simple}，如：见公式~\ref{eq:simple}。
+\begin{equation}
+  a + b = c
+  \label{eq:simple}
+\end{equation}
+
+\subsection{长公式：在等号处转行}
+
+% —— 长公式转行（等号处）——
+% 用 align 环境，& 表示对齐点（这里等号处对齐）。
+% 只保留最后一行的编号：其他行末尾加 \nonumber。
+% 每章公式单独编号，连续不跳缺（如 (2-1)、(2-2)……）。
+\begin{align}
+  F(x) &= ax^2 + bx + c + dx^3 + ex^4 + fx^5 + gx^6 \nonumber\\
+       &= a'x^2 + b'x + c' + d'x^3 + e'x^4 + f'x^5 + g'x^6
+       \label{eq:long}
+\end{align}
+
+\subsection{长公式：在数学符号处转行（符号写在行首）}
+
+% 转行处把 “+” 放在第二行行首，符合“符号在行首”的规范写法。
+\begin{align}
+  G ={}& a+b+c+d+e+f+g+h+i+j+k+l+m \nonumber\\
+       &{}+ n+o+p+q+r+s+t+u+v+w+x+y+z
+\end{align}
+
+\subsection{连分数}
+
+% 连分数用 \frac 嵌套即可，主分线会自动加长，与等号对齐。
+\begin{equation}
+  \frac{1}{1+\frac{2}{1+\frac{3}{1+\frac{4}{5}}}}
+\end{equation}
+
+\subsection{叙述中的分数}
+
+% 行内公式用 $...$ 包裹；分数可写作 a/b（斜线）或 \frac{1}{2}（横线）。
+本文中可以用 \$a/b\$ 或 \$1/2\$ 表述，如 $a/b$、$1/2$；
+也可以写成横分线 $\frac{1}{2}$，两种都符合规范。
+
+\section{参考文献的引用}
+
+% —— 参考文献引用 ——
+% 文献条目写在 contents/reference.bib 中；
+% 正文用 \cite{键名} 引用，biber 会自动编号（如 [1]）并在文末生成文献表。
+% 引用示例：期刊论文 \cite{ref_6g}、图书 \cite{ref_book}、
+% 学位论文 \cite{ref_thesis}、会议论文 \cite{ref_conf}、
+% 以及本模板参考的两个开源仓库 \cite{ref_sdu_postgraduate, ref_sdu_undergrad}。
+\LaTeX{} 入门可参考经典教材\cite{ref_book}；关于 6G 的关键技术可参见
+文献\cite{ref_6g}；学位论文格式可参考\cite{ref_thesis}；相关会议成果见\cite{ref_conf}。
+本模板的设计参考了\cite{ref_sdu_postgraduate, ref_sdu_undergrad}两个开源项目。
