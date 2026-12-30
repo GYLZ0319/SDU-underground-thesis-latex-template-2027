@@ -8,7 +8,6 @@
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
 
 **许可协议**：[**CC BY-NC 4.0**](./LICENSE)（署名-非商业性使用 4.0，**禁止商用**；使用或再分发请保留三处署名，详见 [许可说明](#许可说明)）。
-> GitHub 的 “Add license” 下拉列表只列开源/自由软件协议，**不含 CC BY-NC**，所以本仓库直接把协议文本放在根目录 `LICENSE`（GitHub 侧栏会显示为 `Other`，属正常现象）。
 
 > 模板默认封面采用**黑白校徽**（便于打印/盲审），支持一键切换**彩色校徽**；
 > 参考文献支持 **GB/T 7714-2015 / 2025** 一键切换；
